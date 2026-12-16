@@ -1,0 +1,22 @@
+[package]
+name = "zhiterm"
+version = "1.0.5"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+[dependencies]
+tauri = { version = "2", features = [] }
+portable-pty = "0.9"
+serde_json="1"
+tempfile="3"
+security-framework="3"
+reqwest= {version="0.12", default-features=false,features= ["json", "native-tls"] }
+libc="0.2"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+strip = true
+opt-level = "s"
